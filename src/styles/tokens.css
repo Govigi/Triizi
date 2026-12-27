@@ -1,0 +1,47 @@
+:root {
+  /* Triizi 2PL Color Tokens (Figma Collection: Triizi 2PL / Colors) */
+  --bg-dark: #0B0B0D;
+  --bg-dark-elevated: #141418;
+  --bg-white: #FFFFFF;
+  --bg-mist: #F4F4F5;
+  --accent-red: #E10600;
+  --accent-red-dark: #A80500;
+  --text-on-dark: #FFFFFF;
+  --text-on-dark-muted: #C2C3CC;
+  --text-on-dark-subtle: #A6A7B2;
+  --text-on-light: #0B0B0D;
+  --text-on-light-muted: #52535C;
+  --border-dark: #26262C;
+  --border-light: #E4E4E7;
+
+  /* Typography */
+  --font-heading: 'Sora', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Radii & Layout Rail */
+  --radius-card: 16px;
+  --radius-input: 8px;
+  --radius-button: 6px;
+  --rail-max: 1440px;
+
+  /* Responsive horizontal gutters */
+  --pad-left: 120px;
+  --pad-right: 80px;
+  --spline-left-x: 120px;
+  --spline-right-inset: 48px;
+  --node-size: 28px;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --pad-left: 32px;
+    --pad-right: 32px;
+  }
+}
+
+@media (max-width: 639px) {
+  :root {
+    --pad-left: 24px;
+    --pad-right: 24px;
+  }
+}
