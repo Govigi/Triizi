@@ -506,7 +506,7 @@ textarea {
   color: var(--text-on-light-muted);
 }
 
-/* 04 Fleet Showcase */
+/* 04 Fleet Showroom Grid */
 .fleet {
   padding-top: 128px;
   padding-bottom: 128px;
@@ -515,238 +515,126 @@ textarea {
 .fleet__wrap {
   display: flex;
   flex-direction: column;
-  gap: 44px;
+  gap: 48px;
 }
 
-.fleet-showcase {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-}
-
-.fleet-tabs {
-  display: inline-flex;
-  align-self: flex-start;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 6px;
-  background-color: var(--bg-dark-elevated);
-  border: 1px solid var(--border-dark);
-  border-radius: 12px;
-}
-
-.fleet-tabs__btn {
-  padding: 10px 20px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  font-weight: 500;
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--text-on-dark-muted);
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color 200ms ease, color 200ms ease;
-}
-
-.fleet-tabs__btn:hover {
-  color: var(--text-on-dark);
-}
-
-.fleet-tabs__btn.is-active {
-  background-color: var(--accent-red);
-  color: var(--text-on-dark);
-}
-
-.fleet-showcase__body {
+.fleet-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 40px;
-}
-
-.fleet-stage {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-height: 440px;
-}
-
-.fleet-stage__floor {
-  position: absolute;
-  left: 3%;
-  right: 3%;
-  bottom: 10%;
-  height: 22%;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(255, 255, 255, 0.11) 0%,
-    rgba(255, 255, 255, 0.035) 55%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  pointer-events: none;
-}
-
-.fleet-stage__glow {
-  position: absolute;
-  left: 12%;
-  right: 12%;
-  bottom: 10%;
-  height: 26%;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(225, 6, 0, 0.22) 0%,
-    rgba(225, 6, 0, 0.07) 58%,
-    rgba(225, 6, 0, 0) 100%
-  );
-  pointer-events: none;
-}
-
-.fleet-stage__shadow {
-  position: absolute;
-  left: 20%;
-  right: 20%;
-  bottom: 13%;
-  height: 12%;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(0, 0, 0, 0.82) 0%,
-    rgba(0, 0, 0, 0.36) 62%,
-    rgba(0, 0, 0, 0) 100%
-  );
-  pointer-events: none;
-}
-
-.fleet-stage__img {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 540px;
-  height: auto;
-  max-height: 410px;
-  object-fit: contain;
-  animation: fleet-fade-in 260ms ease;
-}
-
-.fleet-stage--feathered .fleet-stage__img {
-  max-width: 680px;
-  max-height: 460px;
-  mask-image: radial-gradient(ellipse 68% 66% at 50% 48%, #000 44%, transparent 94%);
-  -webkit-mask-image: radial-gradient(ellipse 68% 66% at 50% 48%, #000 44%, transparent 94%);
-}
-
-@keyframes fleet-fade-in {
-  from {
-    opacity: 0.45;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.fleet-spec {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
-  padding: 28px 32px;
+}
+
+.fleet-card {
+  display: flex;
+  flex-direction: column;
   background-color: var(--bg-dark-elevated);
   border: 1px solid var(--border-dark);
   border-radius: var(--radius-card);
+  overflow: hidden;
+  transition: border-color 180ms ease, transform 180ms ease;
 }
 
-.fleet-spec__title {
+.fleet-card:hover {
+  border-color: rgba(225, 6, 0, 0.55);
+  transform: translateY(-2px);
+}
+
+.fleet-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: #0e0e11;
+  overflow: hidden;
+}
+
+.fleet-card__media::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 40%;
+  background: linear-gradient(to bottom, rgba(20, 20, 24, 0) 0%, var(--bg-dark-elevated) 100%);
+  pointer-events: none;
+}
+
+.fleet-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fleet-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  padding: 18px 24px 22px;
+}
+
+.fleet-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fleet-card__num {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.06em;
+  color: var(--accent-red);
+}
+
+.fleet-card__pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: #1e1e24;
+  border: 1px solid #2e2e36;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-on-dark);
+  white-space: nowrap;
+}
+
+.fleet-card__title {
   margin: 0;
   font-family: var(--font-heading);
   font-weight: 600;
-  font-size: clamp(20px, 1.8vw, 24px);
-  line-height: 1.25;
+  font-size: clamp(18px, 1.45vw, 20px);
+  line-height: 1.3;
   letter-spacing: -0.01em;
   color: var(--text-on-dark);
 }
 
-.fleet-spec__block {
+.fleet-card__footer {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  width: 100%;
-}
-
-.fleet-spec__block--divided {
-  padding-top: 16px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
   border-top: 1px solid var(--border-dark);
 }
 
-.fleet-spec__label {
-  font-weight: 500;
-  font-size: 12px;
-  line-height: 16px;
-  letter-spacing: 0.08em;
-  color: var(--text-on-dark-subtle);
-  text-transform: uppercase;
+.fleet-card__best {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-on-dark-muted);
 }
 
-.fleet-spec__payload {
-  font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: clamp(32px, 3.4vw, 48px);
-  line-height: 1.12;
-  letter-spacing: -0.025em;
-  color: var(--text-on-dark);
-}
-
-.fleet-spec__best {
-  font-weight: 500;
-  font-size: 16px;
-  line-height: 24px;
-  color: var(--text-on-dark);
-}
-
-.fleet-capacity {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.fleet-capacity__step {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 0;
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-  text-align: left;
-}
-
-.fleet-capacity__track {
-  width: 100%;
-  height: 4px;
-  border-radius: 999px;
-  background-color: var(--border-dark);
-  transition: background-color 220ms ease;
-}
-
-.fleet-capacity__step.is-active .fleet-capacity__track {
-  background-color: var(--accent-red);
-}
-
-.fleet-capacity__label {
+.fleet-card__cta {
   font-weight: 500;
   font-size: 13px;
   line-height: 18px;
-  color: var(--text-on-dark-subtle);
-  transition: color 200ms ease;
+  color: var(--text-on-dark);
+  white-space: nowrap;
+  transition: color 140ms ease;
 }
 
-.fleet-capacity__step.is-active .fleet-capacity__label {
-  color: var(--text-on-dark);
+.fleet-card__cta:hover {
+  color: var(--accent-red);
 }
 
 .fleet__footnote {
@@ -1159,17 +1047,9 @@ textarea {
     border-top: 0;
   }
 
-  .fleet-showcase__body {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  .fleet-stage {
-    min-height: 300px;
-  }
-
-  .fleet-stage__img {
-    max-width: 340px;
+  .fleet-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
   }
 
   .contact__grid {
@@ -1263,51 +1143,13 @@ textarea {
     gap: 28px;
   }
 
-  .fleet-tabs {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    width: 100%;
-    gap: 4px;
+  .fleet-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 
-  .fleet-tabs__btn {
-    padding: 9px 6px;
-    font-size: 11px;
-    line-height: 15px;
-    text-align: center;
-    white-space: normal;
-  }
-
-  .fleet-stage {
-    min-height: 230px;
-  }
-
-  .fleet-stage__img {
-    max-width: 260px;
-    max-height: 220px;
-  }
-
-  .fleet-stage--feathered .fleet-stage__img {
-    max-width: 320px;
-    max-height: 240px;
-  }
-
-  .fleet-spec {
-    padding: 20px;
-    gap: 18px;
-  }
-
-  .fleet-spec__cta {
-    width: 100%;
-  }
-
-  .fleet-capacity {
-    gap: 8px;
-  }
-
-  .fleet-capacity__label {
-    font-size: 11px;
-    line-height: 14px;
+  .fleet-card__body {
+    padding: 16px 20px 20px;
   }
 
   .services__grid,

@@ -1,6 +1,10 @@
 import hero3wTransparent from '../assets/cargo-3w-hero.png';
+import cargo3wImg from '../assets/cargo-3w-3d.jpg';
 import cargoVanImg from '../assets/cargo-van-3d.jpg';
 import boxTruckImg from '../assets/box-truck-3d.jpg';
+import coldStorageImg from '../assets/cold-storage-3d.jpg';
+import liquidTankerImg from '../assets/liquid-tanker-3d.jpg';
+import containerTruckImg from '../assets/container-truck-3d.jpg';
 
 export interface RouteStopItem {
   id: string;
@@ -18,13 +22,12 @@ export interface ServiceItem {
 }
 
 export interface FleetItem {
-  tabLabel: string;
+  num: string;
   title: string;
   cargoClass: string;
   bestFor: string;
   image: string;
   alt: string;
-  transparent: boolean;
 }
 
 export const NAV_LINKS = [
@@ -34,14 +37,14 @@ export const NAV_LINKS = [
 ] as const;
 
 export const HERO_CONTENT = {
-  eyebrow: 'Managed 2PL Electric Logistics · India',
+  eyebrow: 'Managed Electric Logistics · India',
   headlineLine1: 'Electric logistics,',
   headlineLine2: 'end to end.',
-  lead: 'Second-party electric freight handling pickup, dispatch, transit, and delivery — we run the routes, you focus on your business.',
+  lead: 'Managed electric freight handling pickup, dispatch, transit, and delivery — we run the routes, you focus on your business.',
   primaryCta: 'Partner with us',
   secondaryCta: 'Explore the route',
   heroImage: hero3wTransparent,
-  heroImageAlt: 'Triizi Energy matte 3D electric cargo three-wheeler',
+  heroImageAlt: 'Triizi matte 3D electric cargo three-wheeler',
 } as const;
 
 export const ROUTE_STOPS: RouteStopItem[] = [
@@ -90,7 +93,7 @@ export const ROUTE_STOPS: RouteStopItem[] = [
 export const SERVICES: ServiceItem[] = [
   {
     num: '01',
-    title: 'Contract 2PL Transport',
+    title: 'Contract EV Transport',
     desc: 'Scheduled electric freight moving your goods under SLA — we manage vehicles, drivers, and every trip.',
   },
   {
@@ -112,37 +115,58 @@ export const SERVICES: ServiceItem[] = [
 
 export const FLEET_CLASSES: FleetItem[] = [
   {
-    tabLabel: 'Last-Mile 3W',
+    num: '01',
     title: 'Last-Mile Cargo 3W',
     cargoClass: 'Up to 500 kg*',
     bestFor: 'Hyperlocal & Parcels',
-    image: hero3wTransparent,
-    alt: 'Triizi Energy 3D electric cargo three-wheeler',
-    transparent: true,
+    image: cargo3wImg,
+    alt: 'Triizi 3D electric cargo three-wheeler',
   },
   {
-    tabLabel: 'City Mini-Truck / Van',
+    num: '02',
     title: 'City Cargo Mini-Truck / Van',
     cargoClass: 'Up to 1.5 T*',
     bestFor: 'Retail & Multi-Stop',
     image: cargoVanImg,
-    alt: 'Triizi Energy 3D electric city cargo van',
-    transparent: false,
+    alt: 'Triizi 3D electric city cargo van',
   },
   {
-    tabLabel: 'Mid-Mile Heavy EV',
+    num: '03',
     title: 'Mid-Mile & Heavy EV Truck',
     cargoClass: '3.5 – 25+ T*',
     bestFor: 'Hub & Industrial',
     image: boxTruckImg,
-    alt: 'Triizi Energy 3D mid-mile electric box truck',
-    transparent: false,
+    alt: 'Triizi 3D mid-mile electric box truck',
+  },
+  {
+    num: '04',
+    title: 'Cold Storage Reefer EV',
+    cargoClass: '1 – 12 T*',
+    bestFor: 'Pharma & Perishables',
+    image: coldStorageImg,
+    alt: 'Triizi 3D electric refrigerated cold-storage truck',
+  },
+  {
+    num: '05',
+    title: 'Liquid Container Tanker EV',
+    cargoClass: '2 – 18 KL*',
+    bestFor: 'Food-Grade & Bulk Liquids',
+    image: liquidTankerImg,
+    alt: 'Triizi 3D electric liquid tanker truck',
+  },
+  {
+    num: '06',
+    title: 'Flatbed & Container EV',
+    cargoClass: '10 – 28 T*',
+    bestFor: 'Ports, Pallets & Machinery',
+    image: containerTruckImg,
+    alt: 'Triizi 3D electric flatbed container carrier truck',
   },
 ];
 
 export const FOOTER_CONTENT = {
-  tagline: '2PL electric logistics  ·  End to end',
+  tagline: 'Electric logistics  ·  End to end',
   email: 'operations@triizienergy.com',
   location: '[CITY], India',
-  copyright: '© 2026 Triizi Energy',
+  copyright: '© 2026 Triizi',
 } as const;

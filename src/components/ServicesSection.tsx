@@ -1,4 +1,4 @@
-import { SERVICES } from '../data/siteContent';
+import { SERVICES } from "../data/siteContent";
 
 export function ServicesSection() {
   return (
@@ -7,12 +7,12 @@ export function ServicesSection() {
         <div className="services__wrap">
           <div className="section-header-split">
             <div className="section-header-copy">
-              <p className="eyebrow eyebrow--light">2PL SERVICES</p>
+              <p className="eyebrow eyebrow--light">SERVICES</p>
               <h2 className="display-heading">Built for your supply chain.</h2>
             </div>
             <p className="section-intro section-intro--light">
-              End-to-end goods movement operated by Triizi drivers, vehicles, and dispatch teams —
-              never rented out.
+              End-to-end goods movement operated by Triizi drivers, vehicles,
+              and dispatch teams — never rented out.
             </p>
           </div>
 

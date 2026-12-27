@@ -16,9 +16,9 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-header__inner">
-        <a href="#top" className="brand-lockup" aria-label="Triizi Energy home">
+        <a href="#top" className="brand-lockup" aria-label="Triizi home">
           <img src={logoMark} alt="" className="brand-lockup__mark" width={28} height={22} />
-          <span className="brand-lockup__name">Triizi Energy</span>
+          <span className="brand-lockup__name">Triizi</span>
         </a>
 
         <nav className="nav-links" aria-label="Primary navigation">

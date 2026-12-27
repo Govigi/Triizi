@@ -21,7 +21,7 @@ export function ContactFooterSection() {
       return;
     }
 
-    const subject = encodeURIComponent(`2PL Electric Route Inquiry — ${cleanCompany}`);
+    const subject = encodeURIComponent(`Electric Route Inquiry — ${cleanCompany}`);
     const body = encodeURIComponent(
       `Company: ${cleanCompany}\nWork email: ${cleanEmail}\n\nShipment routes & volume:\n${cleanRoutes}`,
     );
@@ -41,7 +41,7 @@ export function ContactFooterSection() {
               <h2 className="display-heading">
                 Ready to electrify
                 <br />
-                your 2PL routes?
+                your freight routes?
               </h2>
               <p className="contact__lead">
                 Share your origin and destination hubs, goods type, and daily load volume — our
@@ -121,7 +121,7 @@ export function ContactFooterSection() {
               <div>
                 <div className="brand-lockup">
                   <img src={logoMark} alt="" className="brand-lockup__mark" width={28} height={22} />
-                  <span className="brand-lockup__name">Triizi Energy</span>
+                  <span className="brand-lockup__name">Triizi</span>
                 </div>
                 <p className="footer-tagline">{FOOTER_CONTENT.tagline}</p>
               </div>
