@@ -166,7 +166,9 @@ export const FLEET_CLASSES: FleetItem[] = [
 
 export const FOOTER_CONTENT = {
   tagline: 'Electric logistics  ·  End to end',
-  email: 'operations@triizienergy.com',
-  location: '[CITY], India',
+  phone: '9346928139',
+  phoneHref: 'tel:+919346928139',
+  email: 'contact@triizi.in',
+  location: 'Hyderabad, Telangana, India',
   copyright: '© 2026 Triizi',
 } as const;
