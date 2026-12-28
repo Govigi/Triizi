@@ -1,5 +1,5 @@
 import { type ClipboardEvent, type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from 'react';
-import logoMark from '../assets/triizi-logo-mark.png';
+import triiziLogo from '../assets/triizi-logo.png';
 import { FOOTER_CONTENT, NAV_LINKS, ROUTE_STOPS } from '../data/siteContent';
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL?.trim() || 'http://localhost:8000').replace(
@@ -452,8 +452,13 @@ export function ContactFooterSection() {
             <div className="site-footer__top">
               <div>
                 <div className="brand-lockup">
-                  <img src={logoMark} alt="" className="brand-lockup__mark" width={28} height={22} />
-                  <span className="brand-lockup__name">Triizi</span>
+                  <img
+                    src={triiziLogo}
+                    alt="Triizi"
+                    className="brand-lockup__logo brand-lockup__logo--footer"
+                    width={141}
+                    height={30}
+                  />
                 </div>
                 <p className="footer-tagline">{FOOTER_CONTENT.tagline}</p>
               </div>

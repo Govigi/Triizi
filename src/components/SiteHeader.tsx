@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import logoMark from '../assets/triizi-logo-mark.png';
+import triiziLogo from '../assets/triizi-logo.png';
 import { NAV_LINKS } from '../data/siteContent';
 
 export function SiteHeader() {
@@ -17,8 +17,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="site-header__inner">
         <a href="#top" className="brand-lockup" aria-label="Triizi home">
-          <img src={logoMark} alt="" className="brand-lockup__mark" width={28} height={22} />
-          <span className="brand-lockup__name">Triizi</span>
+          <img src={triiziLogo} alt="Triizi" className="brand-lockup__logo" width={132} height={28} />
         </a>
 
         <nav className="nav-links" aria-label="Primary navigation">

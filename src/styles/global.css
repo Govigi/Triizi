@@ -195,24 +195,18 @@ textarea {
 .brand-lockup {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   flex-shrink: 0;
 }
 
-.brand-lockup__mark {
-  width: 28px;
-  height: 22px;
+.brand-lockup__logo {
+  display: block;
+  height: 28px;
+  width: auto;
   object-fit: contain;
 }
 
-.brand-lockup__name {
-  font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: 20px;
-  line-height: 26px;
-  letter-spacing: -0.005em;
-  color: var(--text-on-dark);
-  white-space: nowrap;
+.brand-lockup__logo--footer {
+  height: 30px;
 }
 
 /* Navbar */
@@ -1219,6 +1213,14 @@ textarea {
   .site-header__inner {
     padding-top: 14px;
     padding-bottom: 14px;
+  }
+
+  .brand-lockup__logo {
+    height: 24px;
+  }
+
+  .brand-lockup__logo--footer {
+    height: 26px;
   }
 
   .hero {
