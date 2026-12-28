@@ -1,9 +1,15 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import triiziLogo from '../assets/triizi-logo.png';
 import { NAV_LINKS } from '../data/siteContent';
+import { useAuth } from '../lib/auth';
+import { IconMenu } from './PortalIcons';
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { user } = useAuth();
+  const portalHref = user ? (user.role === 'ops' ? '/ops' : '/shipments') : '/login';
+  const portalLabel = user ? 'Portal' : 'Sign in';
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -28,36 +34,30 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <a href="#contact" className="btn btn--primary btn--sm site-header__cta">
-          Partner with us
-        </a>
+        <div className="site-header__actions">
+          <Link to={portalHref} className="site-header__signin">
+            {portalLabel}
+          </Link>
+          <a href="#contact" className="btn btn--primary btn--sm site-header__cta">
+            Partner with us
+          </a>
+        </div>
 
-        <button
-          type="button"
-          className="nav-toggle"
-          aria-expanded={menuOpen}
-          aria-controls="mobile-nav-drawer"
-          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          onClick={() => setMenuOpen((prev) => !prev)}
-        >
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            {menuOpen ? (
-              <path
-                d="M4 4L16 16M16 4L4 16"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-              />
-            ) : (
-              <path
-                d="M3 5.5H17M3 10H17M3 14.5H17"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-              />
-            )}
-          </svg>
-        </button>
+        <div className="site-header__mobile-actions">
+          <Link to={portalHref} className="site-header__signin site-header__signin--mobile">
+            {portalLabel}
+          </Link>
+          <button
+            type="button"
+            className="nav-toggle"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav-drawer"
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            <IconMenu size={20} open={menuOpen} />
+          </button>
+        </div>
       </div>
 
       {menuOpen && (
@@ -67,6 +67,9 @@ export function SiteHeader() {
               {link.label}
             </a>
           ))}
+          <Link to={portalHref} onClick={() => setMenuOpen(false)}>
+            {portalLabel}
+          </Link>
           <a
             href="#contact"
             className="btn btn--primary btn--full"

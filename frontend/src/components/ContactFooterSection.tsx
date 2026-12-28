@@ -1,42 +1,12 @@
 import { type ClipboardEvent, type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import triiziLogo from '../assets/triizi-logo.png';
 import { FOOTER_CONTENT, NAV_LINKS, ROUTE_STOPS } from '../data/siteContent';
-
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL?.trim() || 'http://localhost:8000').replace(
-  /\/+$/,
-  '',
-);
+import { formatIndianPhone, normalizeIndianPhone, postJson } from '../lib/api';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const OTP_LENGTH = 4;
 const OTP_RE = /^\d{4}$/;
-
-function normalizeIndianPhone(raw: string): string | null {
-  const digits = raw.replace(/\D/g, '');
-  if (/^[6-9]\d{9}$/.test(digits)) return `91${digits}`;
-  if (/^0[6-9]\d{9}$/.test(digits)) return `91${digits.slice(1)}`;
-  if (/^91[6-9]\d{9}$/.test(digits)) return digits;
-  return null;
-}
-
-function formatIndianPhone(normalized: string): string {
-  const local = normalized.startsWith('91') ? normalized.slice(2) : normalized;
-  if (local.length === 10) return `+91 ${local.slice(0, 5)} ${local.slice(5)}`;
-  return normalized.startsWith('+') ? normalized : `+${normalized}`;
-}
-
-async function postJson<T extends { success?: boolean; message?: string }>(
-  path: string,
-  payload: Record<string, string>,
-): Promise<{ ok: boolean; status: number; data: T }> {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
-  const data = (await response.json().catch(() => ({}))) as T;
-  return { ok: response.ok && data.success !== false, status: response.status, data };
-}
 
 type FlowStep = 'details' | 'otp' | 'confirmed';
 
@@ -107,7 +77,7 @@ export function ContactFooterSection() {
         message?: string;
         phone?: string;
         retryAfterSeconds?: number;
-      }>('/triizi/inquiries/send-otp', check.payload);
+      }>('/inquiries/send-otp', check.payload);
 
       if (!ok) {
         if (status === 429 && typeof data.retryAfterSeconds === 'number') {
@@ -209,7 +179,7 @@ export function ContactFooterSection() {
         success?: boolean;
         message?: string;
         inquiryId?: string;
-      }>('/triizi/inquiries/verify-submit', {
+      }>('/inquiries/verify-submit', {
         ...check.payload,
         otp: cleanOtp,
       });
@@ -479,6 +449,7 @@ export function ContactFooterSection() {
                     {link.label}
                   </a>
                 ))}
+                <Link to="/login">Sign in</Link>
               </div>
 
               <div className="footer-col">
